@@ -1,0 +1,194 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #eeeeee;
+  background: #111111;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #111111;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.app-shell { min-height: 100vh; }
+
+.topbar {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  background: #111111;
+  border-bottom: 1px solid #333333;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .1px;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+}
+
+.page-heading { margin: 0 0 22px; }
+.page-heading h1 {
+  margin: 0 0 7px;
+  font-size: 25px;
+  font-weight: 500;
+}
+.page-heading p { margin: 0; color: #929292; font-size: 14px; }
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.post-card {
+  display: block;
+  min-width: 0;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid #555555;
+  border-radius: 13px;
+  background: #111111;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+
+.post-card:hover {
+  border-color: #aaaaaa;
+  background: #171717;
+  transform: translateY(-2px);
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+  background: #242424;
+}
+
+.post-card-content { padding: 8px 5px 5px; }
+.post-card-content p {
+  margin: 0 0 6px;
+  color: #858585;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.post-card-content .post-meta { margin-bottom: 5px; }
+.post-card-content .post-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.post-card-content .post-body {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-height: 1.25;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+.read-more {
+  display: block;
+  color: #929292;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.detail-page { max-width: 900px; }
+.detail-page h1 {
+  margin: 18px 0 22px;
+  font-size: 22px;
+  font-weight: 500;
+}
+.detail-image {
+  display: block;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.detail-copy {
+  margin: 20px 0 0 10px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.detail-copy p { margin: 0 0 8px; }
+.detail-copy strong { font-weight: 500; }
+
+.back-link {
+  display: inline-block;
+  color: #bdbdbd;
+  font-size: 14px;
+}
+.back-link:hover { color: #ffffff; }
+
+.status-panel {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #bdbdbd;
+  text-align: center;
+}
+.status-panel p { margin: 0; }
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #444444;
+  border-top-color: #eeeeee;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-panel { color: #eeeeee; }
+.error-detail { max-width: 520px; color: #999999; font-size: 13px; }
+.retry-button {
+  border: 1px solid #666666;
+  border-radius: 7px;
+  padding: 9px 16px;
+  color: #eeeeee;
+  background: #222222;
+  cursor: pointer;
+}
+.retry-button:hover { background: #333333; }
+.refreshing { margin: -8px 0 14px; color: #999999; font-size: 13px; }
+
+@media (max-width: 1050px) {
+  .posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .topbar { height: 54px; padding: 0 18px; }
+  .main-content { padding: 20px 18px 36px; }
+  .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .page-heading h1 { font-size: 22px; }
+  .detail-page h1 { font-size: 20px; }
+  .detail-copy { margin-left: 0; font-size: 18px; }
+}
+
+@media (max-width: 420px) {
+  .main-content { padding: 16px 12px 28px; }
+  .posts-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .post-card { border-radius: 10px; }
+  .post-card-content { padding: 7px 4px 4px; }
+  .post-card-content p, .read-more { font-size: 11px; }
+  .detail-image { width: min(200px, 100%); height: auto; aspect-ratio: 1 / 1; }
+}
